@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+[INPUT]: 本地文件、任务进度和原图／深度媒体令牌。
+[OUTPUT]: 图片对照、逐帧视频复核、区域标注和导出操作。
+[POS]: HANIS 的简体中文桌面工作台。
+[PROTOCOL]: Update this header on change, then check AGENTS.md
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src hanis: data:; media-src hanis:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>HANIS Depth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><strong>HANIS</strong><span>深度工作台</span></div>
+    <p>离线处理 · 科研用途</p>
+    <button id="open" type="button">打开任务</button>
+  </header>
+  <main class="layout">
+    <aside>
+      <section class="setup" aria-label="素材与运算设置">
+        <div id="drop" class="drop">
+          <p id="picked">拖入图片或视频</p>
+          <button id="pick" type="button">选择素材</button>
+        </div>
+        <fieldset>
+          <legend>图片</legend>
+          <label>模型 <select id="model">
+            <option value="v2">Depth Anything V2 Large</option>
+            <option value="hplus">Depth Pro 2 H+</option>
+            <option value="regional">V2 ＋ H+ 区域融合</option>
+          </select></label>
+          <button id="cache" type="button">选择已有缓存</button>
+          <small id="cache-path" hidden></small>
+        </fieldset>
+        <fieldset>
+          <legend>视频</legend>
+          <label><input id="low" type="checkbox"> 低内存窗口</label>
+          <label><input id="lossless" type="checkbox"> 同时生成 16 位无损视频</label>
+          <label><input id="deflicker" type="checkbox"> 轻量去闪</label>
+        </fieldset>
+        <label class="device">设备 <select id="device">
+          <option value="auto">自动</option><option value="cuda">NVIDIA CUDA</option><option value="cpu">CPU</option><option value="mps">Apple MPS</option>
+        </select></label>
+        <button id="output" type="button">输出目录</button>
+        <small id="output-path"></small>
+        <button id="run" class="primary" type="button" disabled>开始分析</button>
+      </section>
+      <section class="queue" aria-label="处理队列">
+        <h2>任务队列</h2>
+        <ul id="queue"></ul>
+      </section>
+    </aside>
+    <section class="body" aria-label="对照预览">
+      <p id="notice" role="status" hidden></p>
+      <div id="empty" class="empty">
+        <span class="empty-mark" aria-hidden="true"></span>
+        <h1>从一张图或一段视频开始</h1>
+        <p>支持原尺寸深度图与 4K 24／25／50 fps 深度序列。</p>
+      </div>
+      <div id="detail" hidden>
+        <div class="detail-head">
+          <div><h1 id="title"></h1><p id="summary"></p></div>
+          <div class="actions">
+            <button id="cancel" type="button" hidden>取消</button>
+            <button id="resume" type="button" hidden>续算</button>
+            <button id="folder" type="button">打开结果目录</button>
+          </div>
+        </div>
+        <div id="downloads" class="actions"></div>
+        <div id="video-export" class="control-bar" hidden>
+          <label><input id="export-deflicker" type="checkbox"> 轻量去闪</label>
+          <button id="assemble" type="button">从 PNG 重新导出</button>
+        </div>
+        <div id="photo-bar" class="control-bar" hidden>
+          <label>联动缩放 <input id="zoom" type="range" min="1" max="10" step=".25" value="1"></label>
+          <button id="reset" type="button">全图</button>
+          <img id="legend" alt="Cividis">
+          <span>0 远 · 100 近</span>
+        </div>
+        <div id="regions" class="control-bar" hidden>
+          <label>在原图划框 <select id="region-type">
+            <option value="">关闭</option><option value="preserve">V2 保护区</option><option value="sky">确认天空</option>
+          </select></label>
+          <button id="regions-clear" type="button">清空区域</button>
+          <button id="refine" type="button">用缓存重算</button>
+          <span id="region-status"></span>
+        </div>
+        <div id="diagnostics" class="diagnostics" hidden></div>
+        <div id="media" class="views"></div>
+        <div id="transport" class="control-bar" hidden>
+          <button id="play" type="button">播放</button>
+          <button id="prev" type="button">上一帧</button>
+          <button id="next" type="button">下一帧</button>
+          <input id="seek" aria-label="帧位置" type="range" min="0" max="0" value="0">
+          <output id="frame"></output>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

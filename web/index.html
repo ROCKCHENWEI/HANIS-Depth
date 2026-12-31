@@ -1,0 +1,160 @@
+<!doctype html>
+<!--
+[INPUT]: 加载 style.css、app.js 和本机样图。
+[OUTPUT]: 上传入口、共用色标、区域统计、联动对照和默认导出入口。
+[POS]: 网页的语义结构。推理状态由 app.js 更新。
+[PROTOCOL]: Update this header on change, then check AGENTS.md
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>深度工作台 · Depth Anything V2 与 H+</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/fusion-preview.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span> 深度工作台</div>
+      <div class="local"><span aria-hidden="true"></span> 本机推理</div>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">本机<span>深度工作台</span></h1>
+      <p id="subtitle">从图片和视频生成深度图。</p>
+    </section>
+
+    <section class="upload" id="drop" aria-label="上传图片或视频">
+      <div class="upload-icon" aria-hidden="true">↑</div>
+      <div class="upload-copy">
+        <h2>拖入图片或视频</h2>
+        <p>单个文件，最大 1 GB</p>
+      </div>
+      <div class="input-actions">
+        <button id="sample" type="button" class="secondary">试用样图</button>
+        <button id="choose" type="button" class="primary">选择文件</button>
+        <input id="file" type="file" aria-label="选择图片或视频"
+               accept="image/*,video/*,.heic,.heif,.tif,.tiff,.mkv,.avi,.mts,.m4v,.mpg,.mpeg" hidden>
+      </div>
+    </section>
+    <div class="model-controls">
+      <label for="model">图片模型</label>
+      <select id="model">
+        <option value="v2" selected>Depth Anything V2 Large</option>
+        <option value="hplus">Depth Pro 2 H+</option>
+        <option value="compare">双模型对比与融合</option>
+      </select>
+      <button id="compare" type="button" class="secondary" disabled>一键比较当前图片</button>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="sequence"> 视频同时导出 16 位 PNG 序列</label>
+      <span>视频使用 Depth Pro 2 H+</span>
+    </div>
+
+    <section id="review-tools" class="review-tools" aria-label="联动查看" hidden>
+      <div id="review-presets" class="review-presets" role="group" aria-label="定位区域">
+        <button id="overview" type="button" class="secondary" aria-pressed="false">全图</button>
+      </div>
+      <div class="review-scale">
+        <label for="review-zoom">同步缩放</label>
+        <input id="review-zoom" type="range" min="1" max="24" step="0.25" value="1">
+        <output id="review-scale-value" for="review-zoom">1×</output>
+      </div>
+      <a href="/" class="secondary review-back">返回上传</a>
+    </section>
+    <section id="fusion-controls" class="fusion-controls" aria-label="融合预设" hidden>
+      <strong>V2 场景层次 · H+ 前景边缘</strong>
+      <div class="review-scale">
+        <label for="fusion-strength">前景边缘强度</label>
+        <input id="fusion-strength" type="range" min="0" max="150" step="1" value="100" disabled>
+        <output id="fusion-value" for="fusion-strength">100%</output>
+      </div>
+      <button id="fusion-reset" type="button" class="secondary" disabled>恢复默认 100%</button>
+      <span id="fusion-status" role="status"></span>
+    </section>
+    <div class="workspace-bar">
+      <div class="status" id="status" role="status" aria-atomic="true">
+        <span class="status-dot" aria-hidden="true"></span><span id="message">等待文件</span>
+      </div>
+      <div id="review-colors" class="legend" aria-label="红色为近处，蓝色为远处" hidden>近<span></span>远</div>
+      <a id="review-link" class="secondary review-back" hidden>联动对照</a>
+      <button id="sync" type="button" class="secondary" hidden disabled>同步播放</button>
+    </div>
+    <section id="relative-scale" class="relative-scale" aria-label="共同相对深度标尺" hidden>
+      <div class="scale-context">
+        <strong>0–100 相对逆深度</strong>
+        <span id="scale-anchors"></span>
+        <div id="hplus-alignment" class="alignment-state" role="status"></div>
+      </div>
+      <div class="cividis-key">
+        <img id="cividis-ramp" alt="Cividis 色标，从暗蓝远端到亮黄近端" width="256" height="9">
+        <div><span>0 远端</span><span>25</span><span>50</span><span>75</span><span>100 近端</span></div>
+      </div>
+    </section>
+    <section id="workspace" class="workspace" aria-label="预览">
+      <article class="pane original-pane">
+        <header><h2 id="original-title">原始画面</h2><span id="filename"></span></header>
+        <div id="original" class="media-slot">
+          <div class="empty"><span class="frame-icon" aria-hidden="true"></span><p>等待上传</p></div>
+        </div>
+      </article>
+      <article class="pane primary-pane">
+        <header>
+          <h2 id="depth-title">Depth Anything V2 Large</h2>
+          <span id="v2-review-role" class="pane-note" hidden>场景层次</span>
+          <div class="legend" aria-label="红色为近处，蓝色为远处">近<span></span>远</div>
+        </header>
+        <div id="depth" class="media-slot">
+          <div class="empty"><span class="frame-icon depth-icon" aria-hidden="true"></span><p>推理结果将显示在这里</p></div>
+        </div>
+      </article>
+      <article id="second-pane" class="pane second-pane" hidden>
+        <header><h2>Depth Pro 2 H+</h2><span id="hplus-review-role" class="pane-note" hidden></span></header>
+        <div id="second" class="media-slot"></div>
+      </article>
+      <article id="merged-pane" class="pane merged-pane" hidden>
+        <header><h2>融合深度</h2><span id="merged-size" class="pane-note"></span></header>
+        <div id="merged" class="media-slot"></div>
+      </article>
+    </section>
+    <section id="strength-comparison" class="strength-comparison is-review" aria-labelledby="strength-title" hidden>
+      <header class="strength-tools">
+        <div>
+          <h2 id="strength-title">融合强度对照</h2>
+          <p id="strength-scale-note" class="pane-note">灰度逆深度 · 亮处更近</p>
+        </div>
+        <div id="strength-presets" class="review-presets" role="group" aria-label="定位前景细节" hidden></div>
+        <a id="fusion-default-export" class="download" download>下载 100% · 16 位 PNG</a>
+      </header>
+      <section id="review-region" class="review-region" aria-labelledby="review-region-title" hidden>
+        <div class="region-context">
+          <h3 id="review-region-title"></h3>
+          <p id="review-region-role" class="pane-note"></p>
+          <p id="review-region-box" class="pane-note"></p>
+          <p id="review-region-alignment" class="pane-note"></p>
+        </div>
+        <table aria-label="区域相对逆深度分位数，采用截断前分值">
+          <thead><tr><th scope="col">模型</th><th scope="col">P10</th><th scope="col">P50</th><th scope="col">P90</th><th scope="col">有效</th></tr></thead>
+          <tbody id="review-region-values"></tbody>
+        </table>
+      </section>
+      <div class="strength-panes">
+        <article class="pane">
+          <header><h3>100% <span class="pane-note">默认导出</span></h3></header>
+          <div id="strength-100" class="media-slot"></div>
+        </article>
+        <article class="pane">
+          <header><h3>140%</h3></header>
+          <div id="strength-140" class="media-slot"></div>
+        </article>
+      </div>
+    </section>
+    <section id="results" class="results" aria-label="下载深度结果" hidden>
+      <h2>下载结果</h2>
+      <div id="downloads"></div>
+    </section>
+  </main>
+</body>
+</html>

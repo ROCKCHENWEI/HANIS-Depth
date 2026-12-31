@@ -1,0 +1,16 @@
+{
+  "name": "hanis-depth",
+  "productName": "HANIS Depth",
+  "version": "0.1.3",
+  "private": true,
+  "license": "MIT",
+  "description": "Offline depth analysis for non-commercial research",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}

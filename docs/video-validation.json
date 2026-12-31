@@ -1,0 +1,269 @@
+{
+  "apple_silicon": [
+    {
+      "media": {
+        "size": [
+          3840,
+          2160
+        ],
+        "rate": 25,
+        "frames": 10,
+        "shots": 1,
+        "window": 2,
+        "anchors": [
+          0.04233407139778137,
+          1.2521026992797852
+        ]
+      },
+      "inference_seconds": 598.1008262910182,
+      "elapsed_seconds": 949.78,
+      "state": "done"
+    },
+    {
+      "media": {
+        "size": [
+          3840,
+          2160
+        ],
+        "rate": 50,
+        "frames": 8,
+        "shots": 2,
+        "window": 4,
+        "anchors": [
+          0.05049299769103527,
+          4.400183668136597
+        ]
+      },
+      "inference_seconds": 64.92526587494649,
+      "elapsed_seconds": 66.52,
+      "state": "done"
+    }
+  ],
+  "resume": {
+    "source": "native 4K50 footage, two shots of four frames",
+    "passed": true,
+    "preserved_frames": 4,
+    "completed_frames": 8,
+    "size": [
+      3840,
+      2160
+    ],
+    "rate": 50
+  },
+  "portrait_clip": {
+    "hanis_version": "0.1.1",
+    "model": "H+",
+    "device": "mps",
+    "resolution": [
+      1076,
+      1926
+    ],
+    "fps": "24/1",
+    "decoded_frames": {
+      "source": 361,
+      "png16": 361,
+      "cividis_mp4": 361,
+      "ffv1_mkv": 361
+    },
+    "png_gray_bit_depth": 16,
+    "first_frame": 1,
+    "last_frame": 361,
+    "missing_frame_numbers": [],
+    "duplicate_frame_numbers": [],
+    "source_timestamps_matched": 361,
+    "ffv1_frames_equal_to_png16": 361,
+    "video_duration_seconds": 15.041667,
+    "engine_elapsed_seconds": 773.99
+  },
+  "deflicker_review": {
+    "pairs": 360,
+    "p90_shared_shift_before_after": [
+      0.4612962722778321,
+      0.3315343856811524
+    ],
+    "units": "固定 0–100 深度标尺的点数。共享分差为帽沿带与肩线带运动对齐后的有符号分差中位数的平均。",
+    "117_to_119": [
+      {
+        "original": {
+          "hat_band": {
+            "signed_median": -1.0594558715820312,
+            "absolute_p90": 1.475610375404358
+          },
+          "shoulder_band": {
+            "signed_median": -1.2513351440429688,
+            "absolute_p90": 1.944858193397522
+          }
+        },
+        "deflickered": {
+          "hat_band": {
+            "signed_median": -0.2728424072265625,
+            "absolute_p90": 0.9340438842773438
+          },
+          "shoulder_band": {
+            "signed_median": -0.48600006103515625,
+            "absolute_p90": 1.5904693603515625
+          }
+        },
+        "foreground_shift": [
+          -1.1553955078125,
+          -0.3794212341308594
+        ]
+      },
+      {
+        "original": {
+          "hat_band": {
+            "signed_median": -1.182281494140625,
+            "absolute_p90": 1.9688339233398438
+          },
+          "shoulder_band": {
+            "signed_median": -1.2820510864257812,
+            "absolute_p90": 2.0541534423828125
+          }
+        },
+        "deflickered": {
+          "hat_band": {
+            "signed_median": -0.30474853515625,
+            "absolute_p90": 1.4643898010253906
+          },
+          "shoulder_band": {
+            "signed_median": -0.4121856689453125,
+            "absolute_p90": 1.33087158203125
+          }
+        },
+        "foreground_shift": [
+          -1.2321662902832031,
+          -0.35846710205078125
+        ]
+      }
+    ],
+    "seams": [
+      {
+        "frames": [
+          96,
+          97
+        ],
+        "scores": {
+          "original": {
+            "hat_band": {
+              "signed_median": 0.0522613525390625,
+              "absolute_p90": 1.0872242450714111
+            },
+            "shoulder_band": {
+              "signed_median": -0.18697357177734375,
+              "absolute_p90": 1.3492588996887207
+            }
+          },
+          "deflickered": {
+            "hat_band": {
+              "signed_median": 0.0522613525390625,
+              "absolute_p90": 1.0872242450714111
+            },
+            "shoulder_band": {
+              "signed_median": -0.18935775756835938,
+              "absolute_p90": 1.3588546514511108
+            }
+          },
+          "foreground_shift": [
+            -0.06735610961914062,
+            -0.06854820251464844
+          ]
+        },
+        "nearby_after_p90": {
+          "hat_band": [
+            0.7155929803848267,
+            1.099334716796875
+          ],
+          "shoulder_band": [
+            0.6439285278320312,
+            1.49700927734375
+          ]
+        }
+      },
+      {
+        "frames": [
+          192,
+          193
+        ],
+        "scores": {
+          "original": {
+            "hat_band": {
+              "signed_median": 0.2641754150390625,
+              "absolute_p90": 0.6851272583007812
+            },
+            "shoulder_band": {
+              "signed_median": 0.11635589599609375,
+              "absolute_p90": 1.0419921875
+            }
+          },
+          "deflickered": {
+            "hat_band": {
+              "signed_median": 0.26416778564453125,
+              "absolute_p90": 0.6851348876953125
+            },
+            "shoulder_band": {
+              "signed_median": 0.1163482666015625,
+              "absolute_p90": 1.0422325134277344
+            }
+          },
+          "foreground_shift": [
+            0.19026565551757812,
+            0.19025802612304688
+          ]
+        },
+        "nearby_after_p90": {
+          "hat_band": [
+            0.43841552734375,
+            1.199549674987793
+          ],
+          "shoulder_band": [
+            0.8415374755859375,
+            1.277848243713379
+          ]
+        }
+      },
+      {
+        "frames": [
+          288,
+          289
+        ],
+        "scores": {
+          "original": {
+            "hat_band": {
+              "signed_median": -0.14447784423828125,
+              "absolute_p90": 0.8016738891601562
+            },
+            "shoulder_band": {
+              "signed_median": -0.21930313110351562,
+              "absolute_p90": 0.8513565063476562
+            }
+          },
+          "deflickered": {
+            "hat_band": {
+              "signed_median": -0.14447784423828125,
+              "absolute_p90": 0.8016738891601562
+            },
+            "shoulder_band": {
+              "signed_median": -0.21930313110351562,
+              "absolute_p90": 0.8513565063476562
+            }
+          },
+          "foreground_shift": [
+            -0.18189048767089844,
+            -0.18189048767089844
+          ]
+        },
+        "nearby_after_p90": {
+          "hat_band": [
+            0.38166046142578125,
+            1.0147666931152344
+          ],
+          "shoulder_band": [
+            0.4769180417060852,
+            0.7334070205688477
+          ]
+        }
+      }
+    ],
+    "all_16bit_outputs_verified_against_ffv1": 361
+  }
+}

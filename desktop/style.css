@@ -1,0 +1,71 @@
+/*
+ * [INPUT]: 工作台布局、任务状态与深度媒体视口。
+ * [OUTPUT]: 同坐标照片网格和双视频视图。
+ * [POS]: HANIS 桌面界面的本地样式。
+ * [PROTOCOL]: Update this header on change, then check AGENTS.md
+ */
+:root{color-scheme:dark;--bg:#111920;--surface:#18232c;--raised:#202f3a;--line:#344553;
+  --text:#f1f5f7;--muted:#acbdc8;--accent:#b4e3cb;--warn:#ffc28d;font:14px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text)}
+h1,h2,p,figure{margin:0}
+button,select,input{font:inherit}
+button,select{background:var(--raised);color:var(--text);border:1px solid var(--line);padding:6px 10px;border-radius:7px}
+button:enabled{cursor:pointer}
+button:enabled:hover,button:focus-visible{border-color:var(--accent)}
+button:disabled{opacity:.45}
+input{accent-color:var(--accent)}
+.bar{height:64px;display:flex;align-items:center;gap:18px;padding:0 25px;border-bottom:1px solid var(--line)}
+.bar p{margin-left:auto;color:var(--muted)}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand strong{letter-spacing:.15em;font-size:20px;color:var(--accent)}
+.brand span{font-size:14px}
+.layout{display:grid;grid-template-columns:274px minmax(0,1fr);min-height:calc(100vh - 64px)}
+aside{padding:16px;border-right:1px solid var(--line);background:#141e27}
+.setup{display:grid;gap:10px}
+.drop{border:1px dashed #6a8d92;border-radius:8px;padding:16px 8px;text-align:center;background:#1a2a33}
+.drop.active{border-color:var(--accent);background:#283c42}
+.drop p{margin-bottom:8px;overflow-wrap:anywhere}
+fieldset{padding:8px 10px 10px;border:1px solid var(--line);margin:0;border-radius:7px;display:grid;gap:6px;min-width:0}
+fieldset label,.device{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap}
+fieldset select,.device select{max-width:100%;flex:1 1 auto}
+small{color:var(--muted);overflow-wrap:anywhere}
+.primary{background:var(--accent);color:#132a23;border-color:var(--accent);font-weight:650}
+.queue{margin-top:20px}
+h2{font-size:14px}
+#queue{margin:7px 0 0;padding:0;list-style:none}
+#queue button{width:100%;text-align:left;margin:3px 0;display:grid;gap:2px}
+#queue button[aria-current=true]{border-color:var(--accent)}
+#queue strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#queue progress{width:100%;height:7px;accent-color:var(--accent)}
+.body{padding:22px;min-width:0}
+.empty{min-height:55vh;display:grid;align-content:center;justify-items:center;gap:9px;text-align:center;color:var(--muted)}
+.empty h1{font-size:22px;color:var(--text)}
+.empty-mark{display:block;width:95px;height:8px;border-radius:100px;background:linear-gradient(90deg,#153351,#7d8281,#f3da6a)}
+.detail-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:9px}
+.detail-head h1{font-size:21px;overflow-wrap:anywhere}
+.detail-head p,.control-bar span{color:var(--muted)}
+.actions,.control-bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.control-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:10px 0}
+.control-bar label{display:flex;align-items:center;gap:6px}
+#legend{width:135px;height:8px;margin-left:auto}
+#notice,.diagnostics{padding:8px 12px;border-radius:7px;background:var(--surface);border-left:2px solid var(--accent);margin-bottom:11px}
+#notice{border-color:var(--warn);color:var(--warn)}
+.diagnostics p+p{margin-top:4px}
+.views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.views figure{min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.views figcaption{padding:6px 9px;font-weight:600}
+.pane{width:100%;aspect-ratio:3/2;overflow:hidden;position:relative;background:#0c1217}
+.pane.photo{touch-action:none;cursor:grab}
+.pane.photo.draw{cursor:crosshair}
+.pane .layer{position:absolute;inset:0;transform-origin:center}
+.pane img,.views video{display:block;width:100%;height:100%;object-fit:contain;user-select:none}
+.pane img{pointer-events:none}
+.box{position:absolute;border:1px solid #fff094;background:#fff09421;pointer-events:none}
+.box.sky{border-color:#7fe4f4;background:#7fe4f421}
+.box.preserve{border-color:#adf5cc;background:#adf5cc21}
+.transport{width:100%}
+#seek{flex:1 1 140px;min-width:100px}
+#frame{color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:920px){.layout{grid-template-columns:222px minmax(0,1fr)}aside,.body{padding:12px}.views{gap:6px}}

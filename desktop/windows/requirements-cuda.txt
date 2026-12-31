@@ -1,0 +1,7 @@
+# [INPUT]: HANIS 公共依赖与官方 PyTorch Windows x64 wheels。
+# [OUTPUT]: CPython 3.12 的固定 CUDA 运行时依赖。
+# [POS]: 源码开发和 Windows 离线包共用。
+# [PROTOCOL]: Update this header on change, then check AGENTS.md
+-r ../requirements-engine.txt
+torch @ https://download-r2.pytorch.org/whl/cu132/torch-2.15.0%2Bcu132-cp312-cp312-win_amd64.whl#sha256=14424b1514fc10a8a2352710234869c9af86a9223b582c3767b7512ec038f979
+torchvision @ https://download-r2.pytorch.org/whl/cu132/torchvision-0.29.1%2Bcu132-cp312-cp312-win_amd64.whl#sha256=05013c2718b25d6019f4a01fbcafca84553247e0591201aa24b1e11fdc63d0ad
